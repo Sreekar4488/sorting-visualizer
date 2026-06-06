@@ -28,33 +28,36 @@ async function doInsertionSort(array) {
 
 async function changeHeightAndId(id, height, newId) {
     return new Promise((resolve, reject) => {
-        setTimeout(() => {
-            $(`#item-${id}`).height(height);
-            $(`#item-${id}`).prop('id', `item-${newId}`);
-            resolve()
-        }, window.delaySpeed);
+        $(`#item-${id}`).height(height);
+        $(`#item-${id}`).prop('id', `item-${newId}`);
+        if (window.delaySpeed > 0) {
+            setTimeout(resolve, window.delaySpeed);
+        } else {
+            setTimeout(resolve, 0);
+        }
     });
 }
 
 async function insert(current, next) {
     return new Promise((resolve, reject) => {
-        setTimeout(() => {
-            console.log($(`#item-${current}`).height());
-            $(`#item-${next}`).height($(`#item-${current}`).height());
-            $(`#item-${current}`).height(0);
+        $(`#item-${next}`).height($(`#item-${current}`).height());
+        $(`#item-${current}`).height(0);
 
-            var valTemp = $(`#item-${current}`).html();
-            if (valTemp != '' && valTemp != undefined && valTemp != null) {
-                $(`#item-${current}`).html($(`#item-${next}`).html());
-                $(`#item-${next}`).html(valTemp);
-            }
+        var valTemp = $(`#item-${current}`).html();
+        if (valTemp != '' && valTemp != undefined && valTemp != null) {
+            $(`#item-${current}`).html($(`#item-${next}`).html());
+            $(`#item-${next}`).html(valTemp);
+        }
 
-            $(`#item-${current}`).prop('id', 'current');
-            $(`#item-${next}`).prop('id', 'next');
-            $(`#current`).prop('id', `item-${next}`);
-            $(`#next`).prop('id', `item-${current}`);
+        $(`#item-${current}`).prop('id', 'current');
+        $(`#item-${next}`).prop('id', 'next');
+        $(`#current`).prop('id', `item-${next}`);
+        $(`#next`).prop('id', `item-${current}`);
 
-            resolve()
-        }, window.delaySpeed);
+        if (window.delaySpeed > 0) {
+            setTimeout(resolve, window.delaySpeed);
+        } else {
+            setTimeout(resolve, 0);
+        }
     });
 }

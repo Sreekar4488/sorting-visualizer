@@ -94,11 +94,11 @@ var baseColor = '#343a40';
 (function() {
     var delaySpeedElement = document.getElementById('delaySpeed');
     var delaySpeedSlider = document.getElementById('delaySpeedSlider');
-    window.delaySpeed = parseInt(delaySpeedSlider.value);
-    delaySpeedElement.value = delaySpeedSlider.value;
+    window.delaySpeed = 1000 - parseInt(delaySpeedSlider.value);
+    delaySpeedElement.value = window.delaySpeed;
     delaySpeedSlider.oninput = function() {
-        window.delaySpeed = parseInt(delaySpeedSlider.value);
-        delaySpeedElement.value = delaySpeedSlider.value;
+        window.delaySpeed = 1000 - parseInt(delaySpeedSlider.value);
+        delaySpeedElement.value = window.delaySpeed;
     }
 })();
 
@@ -163,7 +163,7 @@ $('#delaySpeed').blur(() => {
         if (parsedDelay < 0) parsedDelay = 0;
         if (parsedDelay > 1000) parsedDelay = 1000;
         $('#delaySpeed').val(parsedDelay);
-        $('#delaySpeedSlider').val(parsedDelay);
+        $('#delaySpeedSlider').val(1000 - parsedDelay);
         window.delaySpeed = parsedDelay;
     } else {
         $('#delaySpeed').val(window.delaySpeed);
